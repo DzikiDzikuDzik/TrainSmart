@@ -3,25 +3,25 @@ using TrainSmart;
 
 var athlete = new Athlete("Igor Zalewski");
 
-var workout1 = new Workout(3600, 10000);
-var workout2 = new Workout(3842, 11354);
-var workout3 = new Workout(5812, 19456);
-var workout4 = new Workout(3600, 10000);
+var training1 = new Training(3600, 10000);
+var training2 = new Training(3842, 11354);
+var training3 = new Training(5812, 19456);
+var training4 = new Training(3600, 10000);
 
 var trainingWeek = new TrainingWeek(athlete);
 
 Console.WriteLine(trainingWeek.Athlete.Name);
 
-trainingWeek.AddWorkout(workout1);
-trainingWeek.AddWorkout(workout2);
-trainingWeek.AddWorkout(workout3);
-trainingWeek.AddWorkout(workout4);
+trainingWeek.AddTraining(training1);
+trainingWeek.AddTraining(training2);
+trainingWeek.AddTraining(training3);
+trainingWeek.AddTraining(training4);
 
 
 trainingWeek.PrintAllPlannedTrainings();
 trainingWeek.PrintWeeklySummary();
 
-trainingWeek.RemoveWorkout(workout4);
+trainingWeek.RemoveTraining(training4);
 trainingWeek.PrintAllPlannedTrainings();
 trainingWeek.PrintWeeklySummary();
 
