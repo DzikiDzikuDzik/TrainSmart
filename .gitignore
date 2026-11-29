@@ -1,5 +1,53 @@
+# Build output
 bin/
 obj/
+[Dd]ebug/
+[Rr]elease/
+publish/
+artifacts/
+
+# Rider / JetBrains (projekt tylko dla jednej osoby)
+.idea/
+*.iml
+*.sln.iml
+_ReSharper.Caches/
+*.DotSettings.user
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+
+# NuGet
 /packages/
-riderModule.iml
-/_ReSharper.Caches/
+*.nupkg
+*.snupkg
+
+# Testy i pokrycie kodu
+TestResults/
+coverage/
+*.trx
+*.coverage
+*.coveragexml
+
+# Logi i pliki tymczasowe
+*.log
+*.tmp
+*.bak
+
+# Sekrety i lokalna konfiguracja
+appsettings.Development.json
+appsettings.Local.json
+secrets.json
+.env
+
+# Lokalna baza danych (np. SQLite)
+*.db
+*.sqlite
+*.sqlite3
+
+# System
+Thumbs.db
+.DS_Store
+desktop.ini
