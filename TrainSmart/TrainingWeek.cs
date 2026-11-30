@@ -1,4 +1,6 @@
-﻿namespace TrainSmart;
+﻿using TrainSmart.Models;
+
+namespace TrainSmart;
 
 public class TrainingWeek(Athlete athlete)
 {
@@ -33,7 +35,6 @@ public class TrainingWeek(Athlete athlete)
 
     public void PrintWeeklySummary()
     {
-        // TODO ZROBIĆ KLASĘ STATYCZNĄ CONVERTER KTÓRA OBEJMIE WSZELKIE KONWERSJE NP. M/S => KM/H, S => HH.MM.SS ITD.
         var hours = TotalTime / 3600;
         var minutes = (TotalTime - hours * 3600) / 60;
         var seconds = TotalTime - hours * 3600 - minutes * 60;

@@ -1,4 +1,4 @@
-﻿namespace TrainSmart;
+﻿namespace TrainSmart.Models;
 
 public class Athlete(string name)
 {

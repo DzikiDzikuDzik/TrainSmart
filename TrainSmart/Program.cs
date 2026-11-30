@@ -1,5 +1,6 @@
 ﻿
 using TrainSmart;
+using TrainSmart.Models;
 
 var athlete = new Athlete("Igor Zalewski");
 

@@ -1,4 +1,4 @@
-﻿namespace TrainSmart;
+﻿namespace TrainSmart.Models;
 
 public class RideWorkout(int time, double distance) : Workout(time, distance)
 {

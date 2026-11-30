@@ -1,6 +1,7 @@
-﻿namespace TrainSmart;
-
-public class RunWorkout(int time, double distance) : Workout(time, distance)
+﻿namespace TrainSmart.Models
 {
-    public override double Speed { get; }
+    public class RunWorkout(int time, double distance) : Workout(time, distance)
+    {
+        public override double Speed { get; }
+    }
 }
