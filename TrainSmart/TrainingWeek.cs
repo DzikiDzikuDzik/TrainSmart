@@ -1,44 +1,45 @@
-﻿namespace TrainSmart;
+﻿using TrainSmart.Models;
+
+namespace TrainSmart;
 
 public class TrainingWeek(Athlete athlete)
 {
     public Athlete Athlete { get; } = athlete;
-    private readonly List<Training> _plannedTrainings = [];
+    private readonly List<Workout> _plannedWorkouts = [];
 
-    private double TotalDistance => _plannedTrainings.Sum(plannedTraining => plannedTraining.Distance);
+    private double TotalDistance => _plannedWorkouts.Sum(workout => workout.Distance);
 
-    private int TotalTime => _plannedTrainings.Sum(plannedTraining => plannedTraining.Time);
+    private int TotalTime => _plannedWorkouts.Sum(workout => workout.Time);
 
-    public void AddTraining(Training training) => _plannedTrainings.Add(training);
+    public void AddWorkout(Workout workout) => _plannedWorkouts.Add(workout);
 
-    public bool RemoveTraining(Training training) => _plannedTrainings.Remove(training);
+    public bool RemoveWorkout(Workout workout) => _plannedWorkouts.Remove(workout);
 
-    public void PrintAllPlannedTrainings()
+    public void PrintAllPlannedWorkouts()
     {
-        Console.WriteLine($"===== Trainings in this week: {_plannedTrainings.Count} =====\n");
+        Console.WriteLine($"===== Workouts in this week: {_plannedWorkouts.Count} =====\n");
 
-        var trainingCounter = 0;
-        foreach (var plannedTraining in _plannedTrainings)
+        var workoutCounter = 0;
+        foreach (var workout in _plannedWorkouts)
         {
-            var hours = plannedTraining.Time / 3600;
-            var minutes = (plannedTraining.Time - hours * 3600) / 60;
-            var seconds = plannedTraining.Time - hours * 3600 - minutes * 60;
+            var hours = workout.Time / 3600;
+            var minutes = (workout.Time - hours * 3600) / 60;
+            var seconds = workout.Time - hours * 3600 - minutes * 60;
 
-            Console.WriteLine($"Training {++trainingCounter}\n" +
-                              $"Distance: {plannedTraining.Distance / 1000:F2}K\n" +
+            Console.WriteLine($"Workout {++workoutCounter}\n" +
+                              $"Distance: {workout.Distance / 1000:F2}K\n" +
                               $"Time: {hours}h{minutes:00}m{seconds:00}\n" +
-                              $"Speed: {plannedTraining.Speed * 3.6:F2}km/h\n");
+                              $"Speed: {workout.Speed * 3.6:F2}km/h\n");
         }
     }
 
     public void PrintWeeklySummary()
     {
-        // TODO ZROBIĆ KLASĘ STATYCZNĄ CONVERTER KTÓRA OBEJMIE WSZELKIE KONWERSJE NP. M/S => KM/H, S => HH.MM.SS ITD.
         var hours = TotalTime / 3600;
         var minutes = (TotalTime - hours * 3600) / 60;
         var seconds = TotalTime - hours * 3600 - minutes * 60;
         Console.WriteLine($"===== This week summary =====\n" +
-                          $"Trainings: {_plannedTrainings.Count}\n" +
+                          $"Workouts: {_plannedWorkouts.Count}\n" +
                           $"Distance: {TotalDistance / 1000:F2}K\n" +
                           $"Time: {hours:0}h{minutes:00}m{seconds:00}\n");
     }

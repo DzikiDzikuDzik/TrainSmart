@@ -1,8 +1,8 @@
-﻿namespace TrainSmart;
+﻿namespace TrainSmart.Models;
 
-public class Training
+public abstract class Workout
 {
-    public Training(int time, double distance)
+    protected Workout(int time, double distance)
     {
         if (distance <= 0)
             throw new ArgumentOutOfRangeException(nameof(distance), distance,
@@ -16,5 +16,5 @@ public class Training
 
     public int Time { get; } // seconds
     public double Distance { get; } // meters
-    public double Speed => Distance / Time; // meters per second
+    public virtual double Speed => Distance / Time; // meters per second
 }
